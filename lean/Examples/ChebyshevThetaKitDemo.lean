@@ -21,4 +21,12 @@ theorem chebyshevThetaLogDemo :
     Tendsto (fun n : ℕ => (Nat.log 2 n : ℝ) / Real.sqrt (n : ℝ)) atTop (nhds 0) :=
   tendsto_log_two_div_sqrt
 
+/-- The kit's discrete `theta` is Mathlib's `Chebyshev.theta` at natural arguments. -/
+theorem chebyshevThetaBridgeDemo (n : ℕ) : theta n = Chebyshev.theta (n : ℝ) :=
+  theta_eq_chebyshev_theta n
+
+/-- The floor form of the bridge. -/
+theorem chebyshevThetaFloorBridgeDemo (x : ℝ) : theta (Nat.floor x) = Chebyshev.theta x :=
+  theta_floor_eq_chebyshev_theta x
+
 end GoldbachCircleToolkitExamples

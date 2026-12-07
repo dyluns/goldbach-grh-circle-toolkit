@@ -26,23 +26,31 @@ open scoped Topology
 noncomputable def theta (n : ℕ) : ℝ :=
   ∑ p ∈ (Finset.range (n + 1)).filter Nat.Prime, Real.log (p : ℝ)
 
-theorem theta_nonneg (n : ℕ) : 0 ≤ theta n := by
+/-- `Nat.primesLE` is the prime filter of the initial range. -/
+theorem primesLE_eq_filter (n : ℕ) :
+    Nat.primesLE n = (Finset.range (n + 1)).filter Nat.Prime := by
+  ext p
+  simp [Nat.mem_primesLE, Finset.mem_filter, Finset.mem_range]
+
+/-- Bridge: the discrete sum is Mathlib's `Chebyshev.theta` at natural arguments. -/
+theorem theta_eq_chebyshev_theta (n : ℕ) : theta n = Chebyshev.theta (n : ℝ) := by
+  rw [Chebyshev.theta_eq_sum_primesLE_log]
   unfold theta
-  apply Finset.sum_nonneg
-  intro p hp
-  have hp' : p.Prime := (Finset.mem_filter.mp hp).2
-  exact Real.log_nonneg (by exact_mod_cast hp'.one_lt.le)
+  rw [primesLE_eq_filter]
+
+/-- Bridge: at floors the discrete sum is Mathlib's `Chebyshev.theta`. -/
+theorem theta_floor_eq_chebyshev_theta (x : ℝ) : theta (Nat.floor x) = Chebyshev.theta x := by
+  rw [theta_eq_chebyshev_theta]
+  exact (Chebyshev.theta_eq_theta_coe_floor x).symm
+
+theorem theta_nonneg (n : ℕ) : 0 ≤ theta n := by
+  rw [theta_eq_chebyshev_theta]
+  exact Chebyshev.theta_nonneg _
 
 theorem theta_mono : Monotone theta := by
   intro m n hmn
-  unfold theta
-  apply Finset.sum_le_sum_of_subset_of_nonneg
-  · intro p hp
-    simp only [Finset.mem_filter, Finset.mem_range] at hp ⊢
-    exact ⟨by omega, hp.2⟩
-  · intro p hp _
-    have hp' : p.Prime := (Finset.mem_filter.mp hp).2
-    exact Real.log_nonneg (by exact_mod_cast hp'.one_lt.le)
+  rw [theta_eq_chebyshev_theta, theta_eq_chebyshev_theta]
+  exact Chebyshev.theta_mono (by exact_mod_cast hmn)
 
 theorem theta_succ (m : ℕ) :
     theta (m + 1) = theta m + (if (m + 1).Prime then Real.log ((m + 1) : ℝ) else 0) := by
@@ -209,5 +217,18 @@ theorem tendsto_log_two_div_sqrt :
     have := hlog.const_mul (1 / Real.log 2)
     simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this
   exact squeeze_zero' (Filter.Eventually.of_forall (fun n => by positivity)) hbound hdom
+
+/-- The `Chebyshev.theta` form of `theta_tendsto_close`: it is enough to assume
+`Tendsto (fun x : ℝ => Chebyshev.theta x / x) atTop (nhds 1)`. -/
+theorem chebyshev_theta_tendsto_close
+    (h : Tendsto (fun x : ℝ => Chebyshev.theta x / x) atTop (nhds 1)) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, |theta n - (n : ℝ)| ≤ ε * (n : ℝ) := by
+  have h' : Tendsto (fun x : ℝ => theta (Nat.floor x) / x) atTop (nhds 1) := by
+    refine h.congr' ?_
+    filter_upwards with x
+    rw [theta_floor_eq_chebyshev_theta]
+  exact theta_tendsto_close h'
+
+attribute [simp] theta_eq_chebyshev_theta
 
 end GoldbachCircleToolkit.ChebyshevTheta

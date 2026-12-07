@@ -2,7 +2,7 @@
   "id": "ChebyshevThetaKit",
   "kind": "lean",
   "stage": "explicit-bounds",
-  "summary": "Chebyshev theta 函数 theta n = Σ_{p ≤ n} log p 的增量公式、素数和的分部求和恒等式、由 theta x / x → 1 得到的 ε-控制，以及 floor(k n)/n → k 与 log2 n / sqrt n → 0 两个极限工具。",
+  "summary": "Chebyshev theta 函数 theta n = sum over p <= n of log p, 与 Mathlib Chebyshev.theta 的桥接（theta_eq_chebyshev_theta / theta_floor_eq_chebyshev_theta），增量公式、素数和的分部求和恒等式、由 Chebyshev.theta x / x -> 1 得到的 epsilon 控制，以及 floor(k n)/n -> k 与 log2 n / sqrt n -> 0 两个极限工具。",
   "path": "lean/GoldbachCircleToolkit/ChebyshevThetaKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.ChebyshevTheta.theta",
@@ -11,7 +11,11 @@
     "GoldbachCircleToolkit.ChebyshevTheta.abel_prime_sum",
     "GoldbachCircleToolkit.ChebyshevTheta.theta_tendsto_close",
     "GoldbachCircleToolkit.ChebyshevTheta.tendsto_floor_mul_div",
-    "GoldbachCircleToolkit.ChebyshevTheta.tendsto_log_two_div_sqrt"
+    "GoldbachCircleToolkit.ChebyshevTheta.tendsto_log_two_div_sqrt",
+    "GoldbachCircleToolkit.ChebyshevTheta.primesLE_eq_filter",
+    "GoldbachCircleToolkit.ChebyshevTheta.theta_eq_chebyshev_theta",
+    "GoldbachCircleToolkit.ChebyshevTheta.theta_floor_eq_chebyshev_theta",
+    "GoldbachCircleToolkit.ChebyshevTheta.chebyshev_theta_tendsto_close"
   ],
   "references": [
     "docs/attribution.d/ChebyshevThetaKit.md",

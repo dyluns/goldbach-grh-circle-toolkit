@@ -36,6 +36,7 @@
     "AlphaSelector.alpha_spec",
     "cuspKloostermanSum",
     "localCuspSum",
+    "localCuspSum_mul",
     "cuspKloostermanSum_eq_mul_local",
     "CuspParameters.localCuspConditions_iff_unit_inverse",
     "localCuspSum_eq_kloostermanSum_of_coprime_w",
@@ -46,6 +47,15 @@
     "quadraticRootReduction_injOn",
     "card_quadraticRoots_prime_pow_le_two",
     "norm_localCuspSum_le_two_of_prime_pow_dvd_gcdWQ",
+    "norm_localCuspSum_le_prime_pow_of_discriminant_zero",
+    "norm_localCuspSum_le_two_mul_prime_pow",
+    "norm_localCuspSum_le_two_mul_prime_pow_of_dvd_gcdWQ",
+    "gcd_unit_mul_frequencies",
+    "cuspWeilMajorant",
+    "cuspWeilMajorant_mul",
+    "norm_localCuspSum_le_cuspWeilMajorant_of_dvd_gcdWQ",
+    "norm_cuspKloostermanSum_le_of_primePowerWeilBounds",
+    "norm_cuspProposition3BPaper_le_of_primePowerWeilBounds",
     "cuspKloostermanSum_norm_le_modulusC",
     "norm_bilinearForm_le_modulus_card_mul_energy",
     "cuspProposition3B",
@@ -66,6 +76,7 @@
   "imports": [
     "GoldbachCircleToolkit.DIProposition3Kit",
     "GoldbachCircleToolkit.DIDyadicCutoffKit",
+    "GoldbachCircleToolkit.FiniteQuadraticFibersKit",
     "Mathlib"
   ]
 }

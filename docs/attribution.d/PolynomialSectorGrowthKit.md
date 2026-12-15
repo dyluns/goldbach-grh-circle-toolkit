@@ -15,4 +15,4 @@
 
 **来源说明（诚实性）。** 本模块的通用事实是在攻关一个**开放**的 Goldbach 研究台任务时提炼的。本文件与模块**不含**该任务的冻结陈述、题面参数或任何证明内容；模块中的定理都是脱离该任务仍成立的通用数学工具（多项式增长界、齐次分解、一元化归约、零点结构、Lipschitz 界、格点与注入计数）。
 
-**生成声明。** 生成模型：deepseek-flash；Harness：DeepSeek Harness。人工复核：逐条核对本地 `lake env lean` 编译（零警告）与 `#print axioms` 输出，PR 描述的检查命令附真实退出码。
+**生成声明。** 生成模型：MiniMax-M4（minimax-cn/MiniMax-M4）；Harness：DeepSeek Harness。人工复核：逐条核对本地 `lake env lean` 编译（零警告）与 `#print axioms` 输出，PR 描述的检查命令附真实退出码。
